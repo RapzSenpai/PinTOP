@@ -2,82 +2,53 @@
 
 <h1 align="center">PinTop</h1>
 
-<p align="center">A tiny Always on Top (Pin) tool for Windows. Win + Ctrl + T.</p>
+<p align="center">Always on Top for Windows, via <code>Win + Ctrl + T</code>.</p>
 
-A small tray app for Windows that does one thing: Always on Top (pin a window).
-Press **Win + Ctrl + T** to pin or unpin the active window.
-A short "Pinned" or "Unpinned" pill shows near the top of the window.
-Right-click the tray icon to open the menu: pin/unpin, "Start with Windows", and "Exit".
+Sits in your system tray and pins or unpins the active window. A brief "Pinned" / "Unpinned" pill flashes near the top when you toggle it. Right-click the tray icon to pin/unpin, toggle **Start with Windows**, or exit.
 
-## Requirements
+## Download
 
-- Windows 10 or Windows 11 (x64)
-- Nothing else for `PinTop-standalone.exe` (the .NET runtime is inside the exe)
-- For the small `PinTop.exe`: the .NET 10 Desktop Runtime (x64)
+Grab a build from GitHub Releases (Windows 10/11, x64):
 
-## Install on a new PC
+- **`PinTop-standalone.exe`** (~47 MB) — recommended. Includes the .NET runtime, so it runs on any PC.
+- **`PinTop.exe`** (~250 KB) — requires the .NET 10 Desktop Runtime (x64).
 
-1. Download **`PinTop-standalone.exe`** from the GitHub Releases page (recommended).
-   It runs on a fresh PC with nothing installed. The small `PinTop.exe` is also there;
-   use it only if the PC already has the .NET 10 Desktop Runtime (x64).
-2. Put it in a permanent folder, for example `C:\Tools\PinTop\`. Do not move it later.
-3. Run the exe. It starts in the tray with no window.
-4. Right-click the tray icon and turn on **Start with Windows**.
-   PinTop saves the path of the exe at the moment you turn this on, so move the exe first.
-5. Click a window and press **Win + Ctrl + T** to pin it. Press again to unpin.
+## Setup
 
-## Which download should I use?
-
-- **`PinTop-standalone.exe`** (about 47 MB): recommended. No install needed, works on a fresh PC.
-- **`PinTop.exe`** (about 250 KB): small download. It needs the .NET 10 Desktop Runtime (x64) already installed,
-  for example on a PC used for .NET development. It will not start without that runtime.
+1. Put the exe in a folder you won't move (like `C:\Tools\PinTop\`).
+2. Run it. It starts silently in the tray.
+3. Optional: right-click the tray icon and enable **Start with Windows**. It saves the current exe path, so move the file first.
+4. Focus any window and press **Win + Ctrl + T** to toggle pinning.
 
 ## Build from source
 
-1. Install the .NET 10 SDK on Windows.
-2. Open a terminal in the PinTop project folder.
-
-Standalone build (recommended download, no runtime needed on the target PC):
+Requires the .NET 10 SDK on Windows.
 
 ```bat
+:: Standalone (~47 MB, self-contained, compressed)
 dotnet publish -c Release -p:PublishProfile=Standalone
-```
+:: -> bin\Release\net10.0-windows\win-x64\publish-standalone\PinTop-standalone.exe
 
-Output:
-
-```
-bin\Release\net10.0-windows\win-x64\publish-standalone\PinTop-standalone.exe
-```
-
-Small framework-dependent build (needs the .NET 10 Desktop Runtime):
-
-```bat
+:: Framework-dependent (~250 KB, needs .NET 10 Desktop Runtime)
 dotnet publish -c Release
+:: -> bin\Release\net10.0-windows\win-x64\publish\PinTop.exe
 ```
 
-Output:
+Both produce a single win-x64 exe with no trimming.
 
-```
-bin\Release\net10.0-windows\win-x64\publish\PinTop.exe
-```
+## Troubleshooting
 
-Both are single file, win-x64, with no trimming. The standalone build is self-contained and compressed.
+Logs go to `%LOCALAPPDATA%\PinTop\pin.log` (window handle, class, title, `SetWindowPos` result, and error code). Attach it if you open an issue.
 
-## Debug log
+## Limitations
 
-PinTop writes a short log to `%LOCALAPPDATA%\PinTop\pin.log`.
-Each pin attempt records the window handle, class, title, the `SetWindowPos` result and the error code.
-Send this file with a bug report.
-
-## Known limitations
-
-- Windows from apps that run as administrator (Task Manager, some installers) cannot be pinned unless PinTop also runs as administrator. PinTop shows "Can't pin" in that case.
-- Fullscreen games and some apps that set their own topmost state can override the pin.
-- If `Win + Ctrl + T` is already taken (PowerToys uses that shortcut by default for Always on Top), PinTop shows a message and exits. Close the other app or change its shortcut.
-- Windows SmartScreen may show a warning because the exe is unsigned. Choose "More info" then "Run anyway".
-- The pin lives on the window only. If the app closes or restarts, the pin is gone.
-- One instance runs at a time.
+- Admin windows (Task Manager, some installers) need PinTop running as admin too. Otherwise it shows "Can't pin".
+- Fullscreen games and apps that manage their own topmost state can override the pin.
+- PowerToys binds `Win + Ctrl + T` to Always on Top by default. If the hotkey is taken, PinTop notifies you and exits.
+- SmartScreen may warn because the exe is unsigned (**More info** -> **Run anyway**).
+- Pins aren't saved if the target app closes or restarts.
+- Single instance only.
 
 ## License
 
-MIT. See `LICENSE`.
+MIT — see [LICENSE](LICENSE).
