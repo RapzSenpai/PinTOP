@@ -1,4 +1,8 @@
-# PinTop
+<p align="center"><img src="assets/pintop-logo.png" width="128" alt="PinTop logo"></p>
+
+<h1 align="center">PinTop</h1>
+
+<p align="center">A tiny Always on Top (Pin) tool for Windows. Win + Ctrl + T.</p>
 
 A small tray app for Windows that does one thing: Always on Top (pin a window).
 Press **Win + Ctrl + T** to pin or unpin the active window.
